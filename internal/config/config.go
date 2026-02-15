@@ -18,8 +18,9 @@ type HttpConfig struct {
 }
 
 type TGNotificatorConfig struct {
-	BotToken string `env:"TG_BOT_TOKEN" env-required:"true"`
-	ChatID   string `env:"TG_CHAT_ID" env-required:"true"`
+	BotToken        string `env:"TG_BOT_TOKEN" env-required:"true"`
+	ChatID          string `env:"TG_CHAT_ID" env-required:"true"`
+	MessageThreadID string `env:"TG_THREAD_ID" env-required:"false"`
 }
 
 func MustLoad() *Config {

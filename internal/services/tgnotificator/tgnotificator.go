@@ -18,6 +18,7 @@ var tgurl = "https://api.telegram.org/bot%s/sendMessage"
 type TgNotificator struct {
 	BotToken string
 	ChatID   string
+	ThreadID string
 
 	log *slog.Logger
 }
@@ -26,6 +27,7 @@ func New(cfg *config.Config, log *slog.Logger) *TgNotificator {
 	return &TgNotificator{
 		BotToken: cfg.TGNotificator.BotToken,
 		ChatID:   cfg.TGNotificator.ChatID,
+		ThreadID: cfg.TGNotificator.MessageThreadID,
 		log:      log,
 	}
 }
@@ -51,7 +53,7 @@ func (n *TgNotificator) ThrowMessage(ctx context.Context, msg *models.Message) e
 }
 
 func (n *TgNotificator) renderMessage(msg *models.Message) string {
-	return fmt.Sprintf("*-Новая заявка:*\n\n*-Направление: *%s\n*-Телефон: *%s\n*-Имя: *%s", msg.Product, msg.Phone, msg.Phone)
+	return fmt.Sprintf("*-Новая заявка:*\n\n*-Направление: *%s\n*-Телефон: *%s\n*-Имя: *%s", msg.Product, msg.Phone, msg.Name)
 }
 
 func (n *TgNotificator) prepareRequestBody(msg *models.Message) ([]byte, error) {
@@ -60,6 +62,10 @@ func (n *TgNotificator) prepareRequestBody(msg *models.Message) ([]byte, error) 
 		ChatID:    n.ChatID,
 		ParseMode: "Markdown",
 		Text:      text,
+	}
+
+	if n.ThreadID != "" {
+		reqBody.ThreadID = n.ThreadID
 	}
 
 	encodedReqBody, err := json.Marshal(reqBody)

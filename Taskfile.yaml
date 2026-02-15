@@ -1,0 +1,24 @@
+version: "3"
+
+dotenv:
+  - .env
+
+tasks:
+  default:
+    desc: Run service locally
+    cmds:
+      - task: run
+
+  run:
+    desc: Start service locally
+    cmds:
+      - echo "Starting service locally..."
+      - go run ./cmd/main.go
+
+  docker-build:
+    cmds:
+      - docker build . -t notificator-service:latest
+
+  docker-run:
+    cmds:
+      - docker run -d --name notificator -p 5000:5000 --env-file .env notificator-service:latest

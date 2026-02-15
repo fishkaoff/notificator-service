@@ -8,6 +8,7 @@ type Message struct {
 
 type RequestBody struct {
 	ChatID    string `json:"chat_id"`
+	ThreadID  string `json:"message_thread_id"`
 	ParseMode string `json:"parse_mode"`
 	Text      string `json:"text"`
 }
